@@ -52,13 +52,12 @@ Ensure you have the following installed / available:
 | `ULTRAVOX_API_KEY`  | Your Ultravox API key  | Required |
 | `ULTRAVOX_AGENT_ID` | Your Ultravox Agent ID | Required |
 | `TELER_API_KEY`     | Your Teler API key     | Required |
-| `NGROK_AUTHTOKEN`   | Your ngrok auth token  | Required |
+| `SERVER_DOMAIN`     | Your Server Domain     | Required |
 
 ## API Endpoints
 
 - `GET /` - Health check with server domain
 - `GET /health` - Service status
-- `GET /ngrok-status` - Current ngrok status and URL
 - `POST /api/v1/calls/initiate-call` - Start a new call with dynamic phone numbers
 - `POST /api/v1/calls/flow` - Get call flow configuration
 - `WebSocket /api/v1/calls/media-stream` - Audio streaming between teler and ultravox

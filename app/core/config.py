@@ -1,7 +1,6 @@
 import os
 
 from pydantic_settings import BaseSettings 
-from app.utils.ngrok_utils import get_server_domain
 
 class Setting(BaseSettings):
     """Application settings"""
@@ -10,11 +9,7 @@ class Setting(BaseSettings):
     ULTRAVOX_API_KEY: str = os.getenv("ULTRAVOX_API_KEY", "")
     ULTRAVOX_AGENT_ID: str = os.getenv("ULTRAVOX_AGENT_ID", "")
     
-    #server configuration - dynamically get ngrok URL
-    @property
-    def SERVER_DOMAIN(self) -> str:
-        return get_server_domain()
-    
+    SERVER_DOMAIN: str = os.getenv("SERVER_DOMAIN", "https://teler-ultravox-bridge.onrender.com")
     SERVER_HOST: str = os.getenv("SERVER_HOST", "0.0.0.0")
     SERVER_PORT: int = int(os.getenv("SERVER_PORT", "8000"))
     
